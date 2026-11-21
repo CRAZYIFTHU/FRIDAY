@@ -2,121 +2,74 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-  <title>Khufiya Guftagu</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#090c12" />
+  <title>FRIDAY — Personal AI workspace</title>
   <style>
-    :root { --bg:#0b141a; --panel:#111b21; --chat:#202c33; --accent:#25d366; --text:#e9edef; --muted:#8696a0; }
-    *{box-sizing:border-box;font-family:Inter,system-ui,-apple-system,sans-serif}
-    body{margin:0;background:var(--bg);color:var(--text);height:100vh;display:grid;place-items:center}
-    .app{width:min(980px,96vw);height:min(760px,95vh);display:grid;grid-template-columns:320px 1fr;border-radius:12px;overflow:hidden;box-shadow:0 10px 32px #0008}
-    .sidebar{background:var(--panel);border-right:1px solid #2a3942;padding:16px}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.2rem;margin-bottom:14px}
-    .dot{width:12px;height:12px;background:var(--accent);border-radius:50%}
-    .card{background:#1f2c34;border-radius:10px;padding:12px;margin-bottom:12px}
-    .card h3{margin:0 0 8px;font-size:.95rem}
-    input,textarea,button{width:100%;border-radius:8px;border:1px solid #2a3942;background:#111b21;color:var(--text);padding:10px}
-    textarea{min-height:92px;resize:vertical}
-    button{background:var(--accent);color:#001b0f;border:0;font-weight:700;cursor:pointer;margin-top:8px}
-    .muted{color:var(--muted);font-size:.85rem;line-height:1.4}
-    .chat{background:linear-gradient(#0b141a90,#0b141a90),radial-gradient(circle at top right,#233138,#111b21);display:flex;flex-direction:column}
-    .top{padding:14px 18px;border-bottom:1px solid #2a3942;font-weight:600}
-    .messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
-    .msg{max-width:80%;padding:10px 12px;border-radius:10px;line-height:1.4;white-space:pre-wrap}
-    .sent{align-self:flex-end;background:#005c4b}
-    .recv{align-self:flex-start;background:#202c33}
-    .composer{padding:12px;border-top:1px solid #2a3942;display:flex;gap:10px}
-    .composer textarea{min-height:56px;flex:1}
-    .composer button{width:120px;margin:0}
-    code{font-size:.8rem;word-break:break-all;color:#d1f4cc}
+    :root{color-scheme:dark;--bg:#090c12;--panel:#10151f;--panel2:#141b27;--line:#202938;--text:#eef2f8;--muted:#8792a5;--blue:#87a9ff;--cyan:#72e0df;--green:#9ee6c0}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 67% -20%,#273653 0,transparent 40%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+    button,textarea{font:inherit}button{color:inherit;cursor:pointer}.shell{max-width:1480px;min-height:100vh;margin:auto;padding:22px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:18px}
+    .rail,.panel,.topbar{background:#10151fe8;border:1px solid var(--line);border-radius:18px}.rail{padding:18px 13px;display:flex;flex-direction:column;min-height:calc(100vh - 44px)}
+    .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 25px}.orb{height:34px;width:34px;border-radius:12px;background:linear-gradient(145deg,#9fe9dc,#769eff);display:grid;place-items:center;color:#101827;font-weight:900;box-shadow:0 0 26px #72e0df44}.brand b{font-size:15px;letter-spacing:.19em}.brand small{display:block;color:var(--muted);letter-spacing:.04em;font-size:10px}
+    .section-label{color:#667287;text-transform:uppercase;letter-spacing:.14em;font-size:10px;font-weight:700;padding:7px 10px}.nav{display:flex;align-items:center;gap:10px;width:100%;border:0;background:transparent;color:#aab4c5;text-align:left;padding:10px;border-radius:10px;margin:2px 0}.nav:hover,.nav.active{background:#1a2331;color:var(--text)}.nav.active{box-shadow:inset 2px 0 var(--cyan)}.ico{width:20px;text-align:center;color:#95a8cd}
+    .rail-bottom{margin-top:auto}.status{padding:12px;border:1px solid var(--line);border-radius:12px;background:#0c1119;color:var(--muted);font-size:11px}.status strong{color:var(--green);font-size:12px;display:flex;gap:7px;align-items:center;margin-bottom:4px}.pulse{width:7px;height:7px;border-radius:50%;background:#86e1ad;box-shadow:0 0 10px #86e1ad}
+    main{min-width:0;display:flex;flex-direction:column;gap:18px}.topbar{height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;color:var(--muted)}.crumb{color:#d6dcea}.top-actions{display:flex;gap:8px}.icon-btn{border:1px solid var(--line);background:#131a25;border-radius:9px;padding:7px 10px;color:#b7c1d1}
+    .hero{padding:34px 36px 28px;position:relative;overflow:hidden;background:linear-gradient(115deg,#141e2d,#111722 60%,#13202a);border:1px solid #293548;border-radius:20px}.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid #7dd8e015;right:8%;top:-160px;box-shadow:0 0 0 28px #7dd8e009,0 0 0 58px #7dd8e006}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase;font-weight:700}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.12;margin:10px 0 9px;letter-spacing:-.04em}.hero p{color:#a5b0c2;margin:0;max-width:620px}.hero-row{display:flex;justify-content:space-between;align-items:end;gap:16px;position:relative;z-index:1}.date{color:#9aa7b8;font-size:12px;text-align:right}
+    .grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(250px,.8fr);gap:18px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.panel h2{font-size:14px;margin:0;letter-spacing:.01em}.subtle{font-size:11px;color:var(--muted)}
+    .chat{min-height:310px;display:flex;flex-direction:column}.messages{display:flex;flex-direction:column;gap:10px;flex:1;max-height:240px;overflow:auto;padding:3px 2px 12px}.bubble{max-width:88%;padding:10px 13px;border-radius:12px;background:#18212e;color:#dce4ef;white-space:pre-wrap}.bubble.user{align-self:flex-end;background:#20344a}.bubble .who{display:block;font-size:10px;color:var(--cyan);margin-bottom:3px;letter-spacing:.06em}.bubble.user .who{color:#9db9ff}.compose{display:flex;gap:8px;align-items:end;border:1px solid #2a3545;background:#0c1119;padding:7px;border-radius:13px}.compose textarea{resize:none;min-height:38px;max-height:110px;flex:1;background:transparent;border:0;outline:0;color:var(--text);padding:7px}.send,.mic{border:0;border-radius:9px;background:#9bded9;color:#102026;font-weight:700;padding:9px 13px}.mic{background:#202a38;color:#cad4e3}.mic.listening{background:#492832;color:#ffb2b2}.hint{font-size:10px;color:#788497;margin:7px 2px 0}
+    .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.quick{background:#131a25;border:1px solid #252f3e;border-radius:12px;padding:13px;text-align:left;min-height:77px}.quick:hover{border-color:#6586ba;background:#182333}.quick span{display:block;font-size:18px;margin-bottom:5px}.quick b{font-size:12px}.quick small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+    .lower{display:grid;grid-template-columns:1fr 1fr;gap:18px}.note-list{display:flex;flex-direction:column;gap:8px}.note{padding:10px 12px;border-radius:10px;background:#131a25;border:1px solid #202a38;color:#c4ccda;white-space:pre-wrap}.empty{color:#738096;font-size:12px;padding:8px 2px}.text-btn{background:transparent;border:0;color:var(--cyan);font-size:11px}.app-list{display:flex;flex-wrap:wrap;gap:8px}.app-chip{border:1px solid #283243;background:#131a25;padding:8px 11px;border-radius:10px;color:#c4ccda;font-size:11px}.app-chip:hover{border-color:#6b88b6}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#1b2736;border:1px solid #33445c;padding:10px 15px;border-radius:12px;color:#eef3fa;transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    dialog{background:#111824;border:1px solid #344155;border-radius:16px;color:var(--text);width:min(440px,92vw);padding:22px}dialog::backdrop{background:#03060bb8}.modal-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-row h2{margin:0;font-size:16px}.modal-close{background:transparent;border:0;color:#aeb8c7;font-size:20px}.note-input{width:100%;min-height:110px;resize:vertical;background:#0a1018;border:1px solid #293548;border-radius:10px;padding:11px;color:var(--text)}.primary{border:0;background:#9bded9;color:#102026;font-weight:700;padding:9px 14px;border-radius:9px;margin-top:10px}
+    @media(max-width:850px){.shell{grid-template-columns:66px minmax(0,1fr);padding:12px;gap:12px}.rail{padding:14px 8px;align-items:center}.brand{padding:0 0 20px}.brand div:last-child,.nav span:not(.ico),.section-label,.status{display:none}.nav{justify-content:center;padding:12px 4px}.grid{grid-template-columns:1fr}.hero{padding:25px}.lower{grid-template-columns:1fr}}
+    @media(max-width:540px){.shell{display:block;padding:9px}.rail{position:fixed;z-index:5;left:9px;right:9px;bottom:9px;min-height:0;height:58px;flex-direction:row;justify-content:space-around;padding:5px;border-radius:15px}.brand,.rail-bottom{display:none}.nav{width:46px;margin:0}.nav:nth-of-type(n+5){display:none}main{padding-bottom:72px}.topbar{margin-bottom:12px}.hero-row{display:block}.date{text-align:left;margin-top:13px}.hero{padding:22px}.panel{padding:16px}.top-actions .icon-btn:first-child{display:none}}
   </style>
 </head>
 <body>
-  <main class="app">
-    <aside class="sidebar">
-      <div class="brand"><span class="dot"></span> KHUFIYA GUFTAGU</div>
-      <div class="card">
-        <h3>Session Key</h3>
-        <button id="genKey">Generate End-to-End Key</button>
-        <p class="muted">This demo uses <strong>AES-GCM</strong> via Web Crypto to encrypt text before it appears in chat.</p>
-      </div>
-      <div class="card">
-        <h3>Encrypted Payload</h3>
-        <p class="muted">Cipher text (Base64) for the latest sent message:</p>
-        <code id="cipher">No encrypted message yet.</code>
-      </div>
+  <div class="shell">
+    <aside class="rail">
+      <div class="brand"><div class="orb">F</div><div><b>FRIDAY</b><small>PERSONAL AI</small></div></div>
+      <div class="section-label">Workspace</div>
+      <button class="nav active" data-page="home"><span class="ico">◈</span><span>Home</span></button>
+      <button class="nav" data-page="assistant"><span class="ico">✳</span><span>Assistant</span></button>
+      <button class="nav" data-page="apps"><span class="ico">▦</span><span>Apps & tools</span></button>
+      <button class="nav" data-page="notes"><span class="ico">▤</span><span>Notes</span></button>
+      <div class="rail-bottom"><div class="section-label">System</div><div class="status"><strong><i class="pulse"></i> All systems ready</strong>Local workspace active<br>AI provider not connected</div></div>
     </aside>
-
-    <section class="chat">
-      <header class="top">Private chat • End-to-End Encrypted</header>
-      <div id="messages" class="messages">
-        <div class="msg recv">Welcome to <b>Khufiya Guftagu</b> 🔐<br/>Generate a key, then send secure messages.</div>
+    <main>
+      <header class="topbar"><div><span class="crumb">FRIDAY</span> <span> / </span><span id="crumb">Home</span></div><div class="top-actions"><button class="icon-btn" id="newNote">＋ Note</button><button class="icon-btn" id="focusBtn">⌘ K</button></div></header>
+      <section class="hero"><div class="hero-row"><div><div class="eyebrow">Your personal assistant</div><h1>Good day. I’m FRIDAY.</h1><p>Your workspace is ready. Ask a question, dictate a thought, or jump into a tool.</p></div><div class="date" id="today"></div></div></section>
+      <div class="grid">
+        <section class="panel chat" id="assistantPanel"><div class="panel-head"><h2>Talk to FRIDAY</h2><span class="subtle" id="aiState">Local assistant · model not connected</span></div><div class="messages" id="messages"><div class="bubble"><span class="who">FRIDAY</span>Hi! I’m online. I can help organize notes, tell you the time, and open a few quick tools. Connect an AI provider to give me broader knowledge.</div></div><div class="compose"><textarea id="prompt" rows="1" placeholder="Message FRIDAY…"></textarea><button class="mic" id="mic" title="Speak">⌁</button><button class="send" id="send">Send</button></div><div class="hint">Enter to send · Ctrl/⌘ + Enter for a new line</div></section>
+        <section class="panel"><div class="panel-head"><h2>Quick actions</h2><span class="subtle">Ready now</span></div><div class="quick-grid"><button class="quick" data-action="time"><span>◷</span><b>Time & date</b><small>Check your local time</small></button><button class="quick" data-action="note"><span>✎</span><b>Capture a note</b><small>Save an idea locally</small></button><button class="quick" data-action="apps"><span>▦</span><b>Open a tool</b><small>Jump to a workspace tool</small></button><button class="quick" data-action="help"><span>✳</span><b>What can you do?</b><small>See available commands</small></button></div></section>
       </div>
-      <div class="composer">
-        <textarea id="input" placeholder="Type a message"></textarea>
-        <button id="send">Send</button>
+      <div class="lower">
+        <section class="panel"><div class="panel-head"><h2>Your notes</h2><button class="text-btn" id="allNotes">View all →</button></div><div class="note-list" id="notesList"></div></section>
+        <section class="panel"><div class="panel-head"><h2>App launcher</h2><span class="subtle">Shortcuts</span></div><div class="app-list"><button class="app-chip" data-url="https://calendar.google.com">▦ Calendar</button><button class="app-chip" data-url="https://mail.google.com">✉ Mail</button><button class="app-chip" data-url="https://drive.google.com">▱ Drive</button><button class="app-chip" data-url="https://github.com">⌘ GitHub</button><button class="app-chip" data-url="https://www.youtube.com">▷ YouTube</button></div><div class="hint">Shortcuts open in a new browser tab.</div></section>
       </div>
-    </section>
-  </main>
-
+    </main>
+  </div>
+  <dialog id="noteDialog"><div class="modal-row"><h2>Capture a note</h2><button class="modal-close" id="closeDialog">×</button></div><textarea class="note-input" id="noteText" placeholder="Type an idea, reminder, or anything to remember…"></textarea><button class="primary" id="saveNote">Save note</button></dialog>
+  <div class="toast" id="toast"></div>
   <script>
-    const state = { key: null };
-    const messages = document.getElementById('messages');
-    const cipher = document.getElementById('cipher');
-    const input = document.getElementById('input');
-
-    const toB64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
-    const fromB64 = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-
-    async function generateKey() {
-      state.key = await crypto.subtle.generateKey({ name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
-      addMsg('recv', '✅ New session key generated. Messages are now encrypted end-to-end.');
-    }
-
-    async function encryptMessage(text) {
-      if (!state.key) throw new Error('Generate key first');
-      const iv = crypto.getRandomValues(new Uint8Array(12));
-      const encoded = new TextEncoder().encode(text);
-      const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, state.key, encoded);
-      return `${toB64(iv)}:${toB64(encrypted)}`;
-    }
-
-    async function decryptMessage(payload) {
-      const [ivB64, dataB64] = payload.split(':');
-      const iv = fromB64(ivB64);
-      const data = fromB64(dataB64);
-      const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, state.key, data);
-      return new TextDecoder().decode(plain);
-    }
-
-    function addMsg(type, content) {
-      const div = document.createElement('div');
-      div.className = `msg ${type}`;
-      div.innerHTML = content;
-      messages.appendChild(div);
-      messages.scrollTop = messages.scrollHeight;
-    }
-
-    async function send() {
-      const text = input.value.trim();
-      if (!text) return;
-      try {
-        const payload = await encryptMessage(text);
-        cipher.textContent = payload;
-        addMsg('sent', text);
-        input.value = '';
-
-        const echoPlain = await decryptMessage(payload);
-        setTimeout(() => addMsg('recv', `Echo (decrypted): ${echoPlain}`), 300);
-      } catch (err) {
-        addMsg('recv', `⚠️ ${err.message}`);
-      }
-    }
-
-    document.getElementById('genKey').addEventListener('click', generateKey);
-    document.getElementById('send').addEventListener('click', send);
-    input.addEventListener('keydown', (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') send();
-    });
+    const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+    const messageBox=$('#messages'), promptBox=$('#prompt'), dialog=$('#noteDialog');
+    const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function toast(text){const el=$('#toast');el.textContent=text;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+    function say(who,text,user=false){const el=document.createElement('div');el.className='bubble'+(user?' user':'');el.innerHTML='<span class="who">'+who+'</span>'+esc(text);messageBox.append(el);messageBox.scrollTop=messageBox.scrollHeight}
+    function setPage(page){const names={home:'Home',assistant:'Assistant',apps:'Apps & tools',notes:'Notes'};$('#crumb').textContent=names[page]||'Home';$$('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===page));if(page==='assistant')$('#assistantPanel').scrollIntoView({behavior:'smooth',block:'center'});if(page==='notes')$('#allNotes').scrollIntoView({behavior:'smooth',block:'center'});if(page==='apps')document.querySelector('.app-list').scrollIntoView({behavior:'smooth',block:'center'})}
+    function renderNotes(){const notes=JSON.parse(localStorage.getItem('friday.notes')||'[]');const list=$('#notesList');list.innerHTML='';if(!notes.length){list.innerHTML='<div class="empty">No notes yet. Capture an idea and it will stay on this device.</div>';return}notes.slice(0,3).forEach(n=>{const div=document.createElement('div');div.className='note';div.textContent=n.text;list.append(div)})}
+    function saveNote(text){const notes=JSON.parse(localStorage.getItem('friday.notes')||'[]');notes.unshift({text,createdAt:Date.now()});localStorage.setItem('friday.notes',JSON.stringify(notes));renderNotes();toast('Note saved on this device');}
+    function openNote(seed=''){ $('#noteText').value=seed;dialog.showModal();$('#noteText').focus() }
+    function response(text){const s=text.toLowerCase();if(/\b(time|date|day)\b/.test(s))return 'It’s '+new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date())+'.';if(/\b(note|remember|save)\b/.test(s)){const seed=text.replace(/^(friday[, ]*)?(please )?(make|create|save|remember|take|write)?\s*(a )?(note)?\s*/i,'').trim();openNote(seed);return 'I opened a note for you. Add anything else, then save it.'}if(/\b(open|launch)\b/.test(s)){const app=s.match(/(calendar|mail|gmail|drive|github|youtube)/)?.[1];if(app){const urls={calendar:'https://calendar.google.com',mail:'https://mail.google.com',gmail:'https://mail.google.com',drive:'https://drive.google.com',github:'https://github.com',youtube:'https://www.youtube.com'};window.open(urls[app],'_blank','noopener');return 'Opening '+app+'.'}return 'Choose a shortcut from the App launcher to open a tool.'}if(/\b(help|what can you do|commands)\b/.test(s))return 'Right now I can tell you the time, save notes on this device, and open Calendar, Mail, Drive, GitHub, or YouTube. Voice input depends on browser support. Connect an AI model for open-ended questions.';return 'I’m running in local starter mode, so I don’t have a language model connected yet. I can still save notes, tell you the time, or open a tool. Ask “what can you do?” to see the available commands.'}
+    function send(){const text=promptBox.value.trim();if(!text)return;say('YOU',text,true);promptBox.value='';setTimeout(()=>say('FRIDAY',response(text)),180)}
+    $('#send').addEventListener('click',send);promptBox.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();send()}});
+    $('#newNote').onclick=()=>openNote();$('#closeDialog').onclick=()=>dialog.close();$('#saveNote').onclick=()=>{const text=$('#noteText').value.trim();if(text){saveNote(text);dialog.close()}};$('#allNotes').onclick=()=>{const notes=JSON.parse(localStorage.getItem('friday.notes')||'[]');if(notes.length){const idx=Number(prompt('Notes (newest first):\n\n'+notes.map((n,i)=>(i+1)+'. '+n.text).join('\n')+'\n\nEnter a number to delete it, or Cancel to keep all.'));if(idx>0&&idx<=notes.length){notes.splice(idx-1,1);localStorage.setItem('friday.notes',JSON.stringify(notes));renderNotes()}}else toast('No notes saved yet')};
+    $$('[data-page]').forEach(n=>n.onclick=()=>setPage(n.dataset.page));$$('[data-action]').forEach(b=>b.onclick=()=>{if(b.dataset.action==='note')openNote();else if(b.dataset.action==='time')say('FRIDAY',response('time'));else if(b.dataset.action==='apps')setPage('apps');else say('FRIDAY',response('help'))});$$('[data-url]').forEach(b=>b.onclick=()=>window.open(b.dataset.url,'_blank','noopener'));
+    $('#focusBtn').onclick=()=>promptBox.focus();
+    const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+    if(SpeechRecognition){const rec=new SpeechRecognition();rec.lang=navigator.language||'en-US';rec.interimResults=false;$('#mic').onclick=()=>{try{rec.start();$('#mic').classList.add('listening');$('#mic').textContent='●'}catch(e){toast('Voice capture is already active')}};rec.onresult=e=>{promptBox.value=e.results[0][0].transcript;promptBox.focus()};rec.onerror=()=>toast('Could not hear that. Try again.');rec.onend=()=>{$('#mic').classList.remove('listening');$('#mic').textContent='⌁'}}else{$('#mic').onclick=()=>toast('Voice input is not supported in this browser. Try a recent Chrome or Edge build.')}
+    $('#today').textContent=new Intl.DateTimeFormat(undefined,{weekday:'long',month:'long',day:'numeric'}).format(new Date());renderNotes();
   </script>
 </body>
 </html>
