@@ -4,6 +4,7 @@ import { extname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL(".", import.meta.url));
+await loadLocalEnv();
 const host = "127.0.0.1";
 const port = Number(process.env.PORT || 3000);
 const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
@@ -95,6 +96,19 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" }).end("Not found");
   }
 });
+
+async function loadLocalEnv() {
+  try {
+    const content = await readFile(resolve(root, ".env"), "utf8");
+    for (const line of content.split(/\\r?\\n/)) {
+      const match = line.match(/^\\s*(GEMINI_API_KEY|GEMINI_MODEL)\\s*=\\s*(.*?)\\s*$/);
+      if (!match || process.env[match[1]]) continue;
+      process.env[match[1]] = match[2].replace(/^["']|["']$/g, "");
+    }
+  } catch {
+    // A local .env file is optional; process environment values still work.
+  }
+}
 
 function readJson(req) {
   return new Promise((resolveBody, reject) => {
