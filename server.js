@@ -100,16 +100,22 @@ const server = http.createServer(async (req, res) => {
 async function loadLocalEnv() {
   try {
     const content = await readFile(resolve(root, ".env"), "utf8");
-    for (const line of content.split(/\\r?\\n/)) {
-      const match = line.match(/^\\s*(GEMINI_API_KEY|GEMINI_MODEL)\\s*=\\s*(.*?)\\s*$/);
-      if (!match || process.env[match[1]]) continue;
-      process.env[match[1]] = match[2].replace(/^["']|["']$/g, "");
+    for (const rawLine of content.split(String.fromCharCode(10))) {
+      const line = rawLine.trim();
+      const separator = line.indexOf("=");
+      if (separator < 0) continue;
+      const key = line.slice(0, separator).trim();
+      if (!["GEMINI_API_KEY", "GEMINI_MODEL"].includes(key) || process.env[key]) continue;
+      let value = line.slice(separator + 1).trim();
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        value = value.slice(1, -1);
+      }
+      process.env[key] = value;
     }
   } catch {
     // A local .env file is optional; process environment values still work.
   }
 }
-
 function readJson(req) {
   return new Promise((resolveBody, reject) => {
     let size = 0;
