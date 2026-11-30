@@ -6,11 +6,11 @@ FRIDAY is a voice-first browser assistant prototype with a small local server fo
 
 You need Node.js 18.17 or newer and a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
-1. Download or clone this branch, then open a terminal in the project folder.
-2. Copy `.env.example` to a new file named `.env`.
-3. Open `.env` and replace `replace_with_your_key` with your Gemini API key. Keep the key private; do not paste it into chat or commit `.env`.
-4. Run `npm start`.
-5. Open [http://localhost:3000](http://localhost:3000) in a recent browser, select **Start listening**, and allow microphone access.
+1. Download this branch from GitHub and unzip it, or clone it, then open a terminal in the project folder.
+2. In PowerShell, run `Copy-Item .env.example .env`.
+3. Open `.env` in Notepad. Replace `replace_with_your_key` with your Gemini API key, save, and close the file. Keep the key private; do not paste it into chat or commit `.env`.
+4. Run `npm start` in PowerShell.
+5. Open [http://localhost:3000](http://localhost:3000) in Chrome or Edge, select **Start listening**, and allow microphone access.
 
 The local server reads `.env` automatically when it starts. You can also set `GEMINI_API_KEY` in your terminal environment.
 
