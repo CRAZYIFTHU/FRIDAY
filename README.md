@@ -12,12 +12,7 @@ You need Node.js 18.17 or newer and a Gemini API key from [Google AI Studio](htt
 4. Run `npm start`.
 5. Open [http://localhost:3000](http://localhost:3000) in a recent browser, select **Start listening**, and allow microphone access.
 
-The server reads the key from `.env` (Node does not load that file automatically) — so use this PowerShell command before starting FRIDAY if you want to keep the key in `.env`:
-
-```powershell
-$env:GEMINI_API_KEY = (Get-Content .env | Where-Object { $_ -match '^GEMINI_API_KEY=' } | Select-Object -First 1) -replace '^GEMINI_API_KEY=', ''
-npm start
-```
+The local server reads `.env` automatically when it starts. You can also set `GEMINI_API_KEY` in your terminal environment.
 
 Keep that terminal open while using FRIDAY. To stop it, press Ctrl+C in the terminal. The app uses the Gemini REST API from the local server; the key is never sent to the browser. You can optionally choose a different supported model by setting `GEMINI_MODEL` in your terminal before `npm start`. The default is `gemini-flash-latest`.
 
